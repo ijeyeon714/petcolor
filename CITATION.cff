@@ -23,8 +23,8 @@ abstract: >-
   smartphone photographs taken with a colour chart, for a low-cost PET
   microplastic assay based on FAST-PETase hydrolysis. Includes linearisation,
   chart correction, tube ROI measurement, bounded calibration with bootstrap
-  prediction intervals, QC and agreement statistics. All real-sample results
-  obtained with it so far are exploratory.
+  prediction intervals, QC and agreement statistics. This repository contains
+  the software only; research results are reported in the associated paper.
 keywords:
   - colorimetry
   - smartphone
