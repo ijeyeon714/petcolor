@@ -1,0 +1,9 @@
+# Copy this file next to the session images and fill the paths relative to it.
+session_id: TBD
+synthetic: false
+input_format: jpeg_heif
+# Set true only after confirming fixed exposure/WB and the same JPEG processing response.
+jpeg_response_locked: false
+images: []
+dark: []
+flat: []

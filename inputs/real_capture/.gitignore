@@ -1,0 +1,8 @@
+# Preserve empty capture directories; keep original images outside Git.
+/raw/**
+!/raw/**/
+!/raw/**/.gitkeep
+# Only the blank template and instructions belong in Git.
+/private/*
+!/private/blind_map.template.csv
+!/private/README.md

@@ -1,0 +1,73 @@
+# config/fixture.yaml 재사용. 실제 좌표·치수·격자·마커 ID를 모두 채우세요.
+# slot ID 1~4는 양식용 식별자이며 실제 슬롯 수와 로그에 맞춰 수정하세요.
+# max_reprojection_px/min_roi_in_bounds_fraction은 기존 검증 전 초안값입니다.
+synthetic_geometry: false
+slots:
+- id: 1
+  window:
+  - TBD
+  - TBD
+  - TBD
+  - TBD
+- id: 2
+  window:
+  - TBD
+  - TBD
+  - TBD
+  - TBD
+- id: 3
+  window:
+  - TBD
+  - TBD
+  - TBD
+  - TBD
+- id: 4
+  window:
+  - TBD
+  - TBD
+  - TBD
+  - TBD
+canvas:
+  width: TBD
+  height: TBD
+aruco:
+  dictionary: TBD
+  ids:
+  - TBD
+  - TBD
+  - TBD
+  - TBD
+  centers:
+  - - TBD
+    - TBD
+  - - TBD
+    - TBD
+  - - TBD
+    - TBD
+  - - TBD
+    - TBD
+  marker_size: TBD
+  max_reprojection_px: 3.0
+chart:
+  rows: TBD
+  cols: TBD
+  origin_center:
+  - TBD
+  - TBD
+  pitch:
+  - TBD
+  - TBD
+  patch_size:
+  - TBD
+  - TBD
+plate:
+  rows: TBD
+  cols: TBD
+  origin_center:
+  - TBD
+  - TBD
+  pitch:
+  - TBD
+  - TBD
+  well_diameter: TBD
+  min_roi_in_bounds_fraction: 0.98

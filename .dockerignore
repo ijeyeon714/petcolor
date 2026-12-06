@@ -1,0 +1,14 @@
+.git
+.venv
+.pytest_cache
+__pycache__
+outputs
+inputs
+data/real
+*.env
+.env*
+.agents
+.codex
+.sites-runtime
+dist
+tests

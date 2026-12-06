@@ -1,0 +1,31 @@
+{
+  "provider": "Railway",
+  "purpose": "Reviewable target settings; apply through Railway service/volume tools",
+  "service": {
+    "name": "petcolor-api",
+    "dockerfilePath": "Dockerfile",
+    "healthcheckPath": "/readyz",
+    "healthcheckTimeout": 300,
+    "restartPolicyType": "ALWAYS",
+    "sleepApplication": false,
+    "drainingSeconds": 120,
+    "replicas": 1,
+    "vCPUs": 1,
+    "memoryGB": 2
+  },
+  "volume": {
+    "mountPath": "/data",
+    "sizeMB": 5000
+  },
+  "variables": {
+    "PETCOLOR_DATA_DIR": "/data",
+    "PETCOLOR_DEMO_DIR": "/app/demo",
+    "PETCOLOR_MIN_FREE_MB": "2048",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "secretVariableNames": ["PETCOLOR_SERVICE_TOKEN"],
+  "requires": ["Hobby plan", "source upload authentication", "secret registration approval"]
+}

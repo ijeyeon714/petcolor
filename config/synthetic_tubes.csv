@@ -1,0 +1,5 @@
+slot,sample_id,role,concentration_uM
+1,SYNTH_NEG,neg,0
+2,SYNTH_A,active,20
+3,SYNTH_B,active,40
+4,SYNTH_HEAT,heat,0

@@ -1,0 +1,305 @@
+# config/photometry.yaml의 실물 입력용 사본. TBD는 실제 기록으로 채우세요.
+# 수치 기본값과 모델은 기존 초안이며 실물 검증 완료를 뜻하지 않습니다.
+# 설정별 dataset 외 분석 조건은 최종 선택 후 동일하게 맞추고 각각 동결하세요.
+# background_window는 미사용으로 생략. 사용 시 실제 좌표 네 개를 추가하세요.
+# 버퍼 보정을 켤 때만 constant_tolerance를 검증한 수치로 추가하세요.
+frozen: false
+raw:
+  saturation_fraction: 0.98
+darkflat:
+  enabled: false
+  flat_blur_sigma_px: TBD
+  denominator_min: 1.0e-06
+geometry:
+  chart_fallback: true
+input:
+  format: jpeg_heif
+  bit_depth: 8
+  synthetic: false
+  dataset: Validation
+burst_n: 5
+linearize:
+  eotf: from_icc_or_srgb
+  tonecurve_fit: pchip_monotone_neutral6
+  sat_hi: 250
+  sat_lo: 5
+  tonecurve_resid_max: TBD
+chart:
+  product: TBD
+  reference_csv: ../reference/colorchecker.csv
+  patch_area_frac: 0.5
+  patch_cv_flag: TBD
+colormodel:
+  model: M1
+  simplicity_margin_dE00: 0.3
+  target: XYZ_D50
+  nonlinear_de00: false
+  weights:
+    neutral: 2.0
+    color: 1.0
+    indicator: 1.0
+    indicator_patch_ids: []
+metrics:
+  primary: uv
+  observer: 2deg
+  white_point: D50
+linear_values:
+  negative_policy: zero_within_patch_noise
+  noise_sigma_multiplier: 3.0
+capture_log:
+  label_year: TBD
+  experiment_codes: {}
+  condition_codes: {}
+  apply_evaporation_correction: false
+plate:
+  well_roi_diameter_frac: 0.5
+roi:
+  estimator: trimmed_mean_20
+  trim_fraction_each_tail: 0.2
+  mad_k: 3.0
+  mad_floor: 0.0001
+  quantization_floor_lsb: 1.0
+  highlight_brightness_z: 3.0
+  highlight_low_saturation_z: 2.0
+  min_pixels: 30
+tubes:
+  width_fraction: 0.35
+  end_margin_diameter_frac: 0.1
+  edge_min: 0.001
+  wall_smoothing_sigma:
+  - 3.0
+  - 1.0
+  width_tolerance_frac: 0.08
+  max_wall_gap_diameter_frac: 0.05
+  center_residual_frac: 0.05
+  max_slope: 0.2
+  min_rows: 20
+  profile_enabled: false
+  roi_method: central_strip
+  profile_incident_rgb: null
+  rotation_enabled: false
+  thresholds_validated: false
+selection:
+  ranking: total_uv_length
+  monotonicity: pca_reverse_fraction
+  min_pca_variance_fraction: 0.55
+  direction_relative_tolerance: 0.001
+  zero_tolerance: 1.0e-12
+  automatic_decision: false
+  blank_min_repeats: 3
+  simplicity_order:
+  - uv
+  - Lab
+  - deltaA
+  - multichannel
+  rmse_tolerance_fraction: 0.1
+  stage_comparison:
+    baseline:
+      id: baseline
+      metric: uv
+      model: trajectory_pchip
+      columns:
+      - u
+      - v
+      smoothing: 1.0
+    baseline_simplicity_rank: 0
+    variants:
+    - id: color_m2
+      stage: color_model
+      simplicity_rank: 1
+      changes:
+        colormodel.model: M2
+    - id: profile_roi
+      stage: roi
+      simplicity_rank: 1
+      changes:
+        tubes.profile_enabled: true
+        tubes.roi_method: profile
+    - id: median
+      stage: estimator
+      simplicity_rank: 0
+      changes:
+        roi.estimator: median
+    - id: lab
+      stage: metric
+      simplicity_rank: 1
+      changes:
+        candidate.metric: Lab
+        candidate.columns:
+        - L_star
+        - a_star
+        - b_star
+    - id: deltaa
+      stage: metric
+      simplicity_rank: 2
+      changes:
+        candidate.metric: deltaA
+        candidate.columns:
+        - deltaA_rgb_R
+        - deltaA_rgb_G
+        - deltaA_rgb_B
+    - id: pls
+      stage: calibration_model
+      simplicity_rank: 1
+      changes:
+        candidate.model: pls
+        candidate.max_components: 2
+    - id: gp
+      stage: calibration_model
+      simplicity_rank: 2
+      changes:
+        candidate.model: gp
+  candidates:
+  - id: uv_spline
+    metric: uv
+    model: trajectory_pchip
+    columns:
+    - u
+    - v
+    smoothing: 1.0
+  - id: lab_spline
+    metric: Lab
+    model: trajectory_pchip
+    columns:
+    - L_star
+    - a_star
+    - b_star
+    smoothing: 1.0
+  - id: deltaA_4pl
+    metric: deltaA
+    model: four_pl
+    columns:
+    - deltaA_rgb_R
+  - id: deltaA_spline
+    metric: deltaA
+    model: trajectory_pchip
+    columns:
+    - deltaA_rgb_R
+    - deltaA_rgb_G
+    - deltaA_rgb_B
+  - id: multi_pls
+    metric: multichannel
+    model: pls
+    columns:
+    - deltaA_rgb_R
+    - deltaA_rgb_G
+    - deltaA_rgb_B
+    - deltaA_xyz_X
+    - deltaA_xyz_Y
+    - deltaA_xyz_Z
+    max_components: 3
+  - id: multi_gp
+    metric: multichannel
+    model: gp
+    columns:
+    - deltaA_rgb_R
+    - deltaA_rgb_G
+    - deltaA_rgb_B
+    - deltaA_xyz_X
+    - deltaA_xyz_Y
+    - deltaA_xyz_Z
+gates:
+  co2-drift:
+    max_drift_fraction: TBD
+    max_container_sd_fraction: TBD
+    max_slope_fraction_per_h: TBD
+    max_reference_difference_fraction: TBD
+  time-color:
+    noise_comparison_seconds: 1.0
+    max_gap_s: TBD
+qc:
+  thresholds_validated: false
+  frame_saturation_max: 0.0
+  mask_fraction_max: 0.2
+  chart_mean_de00_max: 2.0
+  chart_neutral_de00_max: 1.5
+  session_model_de00_max: 1.0
+  reference_sigma_multiplier: 3.0
+  reference_metric: TBD
+  control_de00_max: TBD
+  burst_columns:
+  - u
+  - v
+  burst_sd_max: TBD
+  timing_tolerance_s: 5.0
+  horizontal_asymmetry_max: TBD
+  rotation_de00_max: TBD
+acquisition:
+  phone: TBD
+  app: TBD
+  app_version: TBD
+  iso: TBD
+  shutter: TBD
+  focus: TBD
+  white_balance: manual
+  exposure_mode: manual
+  N_sec: TBD
+  lighting: TBD
+  fixture: TBD
+  chart: TBD
+  indicator: TBD
+illumination:
+  mode: front_diffuse
+  separate_chart_frontlight: TBD
+differencing:
+  mode: pairwise
+  frame_control: neg
+matrix:
+  negative_control_receives_storage_buffer: true
+  enzyme_storage_buffer:
+    NaPi_mM: 50
+    pH: 7.4
+    NaCl_mM: 30
+    glycerol_pct: 10
+  storage_buffer_frac_pct: TBD
+  indicator: TBD
+  quench_dmso_pct: TBD
+  quench_conflict: 'schedule: DMSO excluded; study_design 3.5: 20% DMSO'
+  descriptors:
+    matrix_01:
+      storage_buffer_frac_pct: TBD
+      dmso_pct: TBD
+      ethanol_pct: TBD
+      indicator_composition: TBD
+      indicator_volume_uL: TBD
+      dilution_factor: TBD
+      reaction_buffer_type: TBD
+      reaction_buffer_pH: TBD
+      filtered: TBD
+calibration:
+  model: trajectory_pchip
+  x_basis: nominal
+  concentration_unit: TBD
+  standard_matrix_id: TBD
+  trajectory_columns:
+  - u
+  - v
+  baseline_column: deltaA_rgb_R
+  alternative_columns:
+  - deltaA_rgb_R
+  - deltaA_rgb_G
+  - deltaA_rgb_B
+  smoothing: 1.0
+  bootstrap_resamples: 1000
+  bootstrap_max_attempt_multiplier: 50
+  bootstrap_seed: 618
+  confidence: 0.95
+  pls_max_components: 3
+  buffer_correction:
+    enabled: false
+    allow_ph_extrapolation: false
+agreement:
+  confidence: 0.95
+  loa_coverage: 0.95
+  variance_ratio: 1.0
+  n_bootstrap: 2000
+  seed: 919
+  max_pairwise_slopes: 500000
+  h_per_tpa: 2.0
+degradation:
+  n_draws: 10000
+  seed: 918
+  confidence: 0.95
+  concentration_quantity: tpa_equivalent
+  concentration_to_umol_per_l: TBD
+  positive_inputs_distribution: lognormal

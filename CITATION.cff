@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "PetColor: smartphone colorimetry engine for FAST-PETase degradation assays"
+type: software
+authors:
+  - family-names: Joo
+    given-names: Hyun
+version: 0.1.0
+license: MIT
+abstract: >-
+  Research analysis engine that quantifies pH-indicator colour change in
+  smartphone photographs taken with a colour chart, for a low-cost PET
+  microplastic assay based on FAST-PETase hydrolysis. Includes linearisation,
+  chart correction, tube ROI measurement, bounded calibration with bootstrap
+  prediction intervals, QC and agreement statistics. All real-sample results
+  obtained with it so far are exploratory.
+keywords:
+  - colorimetry
+  - smartphone
+  - PET
+  - FAST-PETase
+  - microplastics
+# When the paper (authors: 윤승준, 주현, 명우빈) is published, add it as
+# preferred-citation here. Zenodo adds the DOI after the first GitHub release.

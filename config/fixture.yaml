@@ -1,0 +1,26 @@
+synthetic_geometry: true
+slots:
+  - {id: 1, window: [170, 350, 310, 780]}
+  - {id: 2, window: [410, 350, 550, 780]}
+  - {id: 3, window: [650, 350, 790, 780]}
+  - {id: 4, window: [890, 350, 1030, 780]}
+canvas: {width: 1200, height: 900}
+aruco:
+  dictionary: DICT_4X4_50
+  ids: [0, 1, 2, 3]
+  centers: [[50, 50], [1150, 50], [1150, 850], [50, 850]]
+  marker_size: 64
+  max_reprojection_px: 3.0
+chart:
+  rows: 4
+  cols: 6
+  origin_center: [330, 140]
+  pitch: [105, 55]
+  patch_size: [70, 40]
+plate:
+  rows: 8
+  cols: 12
+  origin_center: [180, 350]
+  pitch: [75, 60]
+  well_diameter: 44
+  min_roi_in_bounds_fraction: 0.98

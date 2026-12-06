@@ -1,0 +1,1 @@
+image,slot,session_id,frame_id,sample_id,container_id,role,label,burst_id,direction,treatment_group,mass_before_g,mass_after_g,enzyme_added_at,buffer_added_at,incubator_position,aliquot_at,indicator_added_at,captured_at,sample_temperature_c,room_temperature_c,operator,tube_lot,notes,matrix_id,dataset,synthetic
