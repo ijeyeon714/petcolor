@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: Joo
     given-names: Hyun
+    orcid: "https://orcid.org/0009-0009-7648-2142"
 version: 0.1.0
 date-released: 2026-12-06
 doi: 10.5281/zenodo.24888444
