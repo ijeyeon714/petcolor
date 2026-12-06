@@ -6,6 +6,16 @@ authors:
   - family-names: Joo
     given-names: Hyun
 version: 0.1.0
+date-released: 2026-12-06
+doi: 10.5281/zenodo.24888444
+repository-code: "https://github.com/ijeyeon714/petcolor"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24888444
+    description: Concept DOI (all versions)
+  - type: doi
+    value: 10.5281/zenodo.24888445
+    description: Version 0.1.0
 license: MIT
 abstract: >-
   Research analysis engine that quantifies pH-indicator colour change in
@@ -21,4 +31,4 @@ keywords:
   - FAST-PETase
   - microplastics
 # When the paper (authors: 윤승준, 주현, 명우빈) is published, add it as
-# preferred-citation here. Zenodo adds the DOI after the first GitHub release.
+# preferred-citation here.
